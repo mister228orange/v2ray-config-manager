@@ -79,8 +79,8 @@ def restart_v2ray():
         subprocess.run(['systemctl', 'restart', 'v2ray'], check=True)
         logger.info("V2Ray успешно перезапущен через systemctl")
         return
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        logger.warning("Не удалось перезапустить V2Ray через systemctl, пробуем другой способ...")
+    except  Exception as e:
+        logger.warning("Не удалось перезапустить V2Ray через systemctl, пробуем другой способ...", e)
 
     try:
         # Способ 3: Прямой запуск бинарника с конфигом
